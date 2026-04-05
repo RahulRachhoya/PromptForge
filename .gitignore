@@ -47,3 +47,14 @@ temp/
 # Backups
 *.backup
 *.bak
+
+# Claude files
+.claude/
+
+# Documentation (keep only README.md)
+CONTRIBUTING.md
+PROJECT_SUMMARY.md
+TEST_RESULTS.md
+GIT_SETUP.md
+DEPLOYMENT_CHECKLIST.md
+TESTING_AND_GIT_SUMMARY.md
