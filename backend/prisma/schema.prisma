@@ -1,0 +1,57 @@
+// Prisma Schema for PromptForge AI
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PromptHistory {
+  id                String   @id @default(uuid())
+
+  // Original prompt data
+  originalPrompt    String   @db.Text
+  originalScore     Float
+
+  // Improved prompt data
+  improvedPrompt    String   @db.Text
+  improvedScore     Float
+
+  // Metadata
+  intent            String
+  explanation       String   @db.Text
+  variations        String[] // Array of alternative prompts
+
+  // Agent processing data
+  processingTimeMs  Int?
+  agentResults      Json?    // Store individual agent outputs
+
+  // Timestamps
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Optional user tracking
+  userId            String?
+  sessionId         String?
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([intent])
+  @@map("prompt_history")
+}
+
+model ApiUsage {
+  id                String   @id @default(uuid())
+  endpoint          String
+  tokensUsed        Int
+  responseTimeMs    Int
+  statusCode        Int
+  errorMessage      String?
+  createdAt         DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("api_usage")
+}
